@@ -55,6 +55,9 @@ html, body {
   color: var(--text-main);
   background: var(--bg-page);
   overscroll-behavior-y: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 button {
@@ -849,17 +852,34 @@ button:active {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
-/* 多字词语田字格行 */
+/* 多字词语田字格行（针对手机触控大幅加大格子，4字成语采用2×2大格布局） */
 .hw-word-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hw-word-row.chars-3 {
+  gap: 8px;
+}
+
+.hw-word-row.chars-4 {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 10px 12px;
 }
 
 .hw-word-cell {
@@ -867,41 +887,51 @@ button:active {
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .hw-cell-pinyin {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 900;
   color: var(--green-dark);
   background: var(--green-soft);
-  padding: 2px 8px;
+  padding: 2px 10px;
   border-radius: 8px;
   min-height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .hw-word-canvas-box {
   position: relative;
-  width: 112px;
-  height: 112px;
-  border-radius: 14px;
+  width: min(154px, 39vw);
+  height: min(154px, 39vw);
+  border-radius: 16px;
   border: 2.5px solid #d94e34;
   background: #fffdf7;
   box-shadow: inset 0 0 0 1.5px #fce4dc;
   overflow: hidden;
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .hw-word-canvas-box.chars-3 {
-  width: 96px;
-  height: 96px;
+  width: min(106px, 25.5vw);
+  height: min(106px, 25.5vw);
 }
 
 .hw-word-canvas-box.chars-4 {
-  width: 76px;
-  height: 76px;
+  width: min(146px, 38vw);
+  height: min(146px, 38vw);
 }
 
 .hw-word-canvas-box canvas {
@@ -910,6 +940,10 @@ button:active {
   height: 100%;
   touch-action: none;
   cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
 
 .hw-word-reveal {
@@ -919,14 +953,17 @@ button:active {
   align-items: center;
   justify-content: center;
   font-family: var(--font-kai);
-  font-size: 68px;
+  font-size: min(110px, 28vw);
   line-height: 1;
   color: rgba(217, 78, 52, 0.42);
   pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
-.hw-word-canvas-box.chars-3 .hw-word-reveal { font-size: 62px; }
-.hw-word-canvas-box.chars-4 .hw-word-reveal { font-size: 52px; }
+.hw-word-canvas-box.chars-3 .hw-word-reveal { font-size: min(76px, 19vw); }
+.hw-word-canvas-box.chars-4 .hw-word-reveal { font-size: min(102px, 26vw); }
 
 .word-chip {
   position: relative;
