@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#2E9E5B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>森林语文大冒险 · 四年级上册1-8单元闯关</title>
+  <link rel="stylesheet" href="./styles.css?v=3">
+</head>
+<body>
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <!-- 顶部状态栏 -->
+    <header class="top-bar" id="top-bar">
+      <div class="top-user" id="btn-open-profile" role="button" tabindex="0" aria-label="查看我的小伙伴与称号">
+        <div class="top-avatar" id="top-avatar"></div>
+        <div class="top-user-info">
+          <div class="top-title" id="top-title">语文小萌新</div>
+          <div class="top-companion-name" id="top-companion-name">小鹿乐乐</div>
+        </div>
+      </div>
+
+      <div class="top-stats">
+        <span class="stat-pill stat-stars" title="已获星星">
+          <span class="stat-icon">⭐</span>
+          <span id="stat-stars">0</span>
+        </span>
+        <span class="stat-pill stat-coins" title="森林金币">
+          <span class="stat-icon">🪙</span>
+          <span id="stat-coins">0</span>
+        </span>
+        <span class="stat-pill stat-streak" title="连续答对/连胜">
+          <span class="stat-icon">🔥</span>
+          <span id="stat-streak">0</span>
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-mute" type="button" aria-label="切换音效与朗读" title="音效开关">🔊</button>
+        <button class="icon-btn" id="btn-parent" type="button" aria-label="家长工具" title="家长工具">⚙️</button>
+      </div>
+    </header>
+
+    <!-- 主内容滚动区 -->
+    <main class="main-content" id="main-content">
+      <!-- 1. 闯关地图 -->
+      <section id="view-map" class="view active" aria-label="闯关地图">
+        <div class="welcome-banner" id="welcome-banner">
+          <div class="banner-mascot" id="banner-mascot"></div>
+          <div class="banner-text">
+            <div class="banner-hi">嗨！小勇士准备好闯关了吗？</div>
+            <div class="banner-sub" id="banner-sub">今天已答 0 题 · 练字 0 个 · 继续加油哦！</div>
+          </div>
+          <button class="banner-checkin-btn" id="btn-daily-checkin" type="button">打卡领币</button>
+        </div>
+
+        <div class="quick-cards">
+          <button class="quick-card qc-comprehensive" id="btn-quick-comp" type="button">
+            <span class="qc-emoji">🏰</span>
+            <span class="qc-title">综合总挑战</span>
+            <span class="qc-desc">1-8单元混合大闯关</span>
+          </button>
+          <button class="quick-card qc-mistake" id="btn-quick-mistake" type="button">
+            <span class="qc-emoji">🎯</span>
+            <span class="qc-title">错题专项练</span>
+            <span class="qc-desc" id="quick-mistake-desc">当前 0 题待巩固</span>
+          </button>
+        </div>
+
+        <div class="map-section-title">
+          <span>🌲 1-8 单元冒险岛</span>
+          <span class="map-progress-tag" id="map-progress-tag">0 / 24 星</span>
+        </div>
+
+        <div class="map-path" id="map-path"></div>
+
+        <!-- 最终 Boss 城堡节点 -->
+        <div class="boss-node-wrap">
+          <button class="boss-node" id="btn-boss-comp" type="button">
+            <div class="boss-crown">👑</div>
+            <div class="boss-icon">🏰</div>
+            <div class="boss-info">
+              <div class="boss-title">终极城堡 · 综合大挑战</div>
+              <div class="boss-sub">汇集 1-8 单元全部知识点，检验真本领！</div>
+              <div class="boss-stars" id="boss-stars">尚未挑战</div>
+            </div>
+            <div class="boss-go">出发 ›</div>
+          </button>
+        </div>
+
+        <div class="map-footer-note">
+          📚 本游戏严格依据《1-8单元知识梳理》PDF 制作 · 课外高频易错点可在底部「易错拓展」查看
+        </div>
+      </section>
+
+      <!-- 2. 看拼音写词语 -->
+      <section id="view-write" class="view" aria-label="看拼音写词语">
+        <div class="view-header">
+          <h1 class="view-title">✍️ 看拼音写词语</h1>
+          <p class="view-subtitle">100% 覆盖各单元知识速记卡「会写词语清单」，看拼音手写汉字！</p>
+        </div>
+
+        <div class="filter-scroll" id="write-unit-filter"></div>
+
+        <div class="write-summary-row">
+          <span id="write-progress-text">当前列表已掌握 0 / 0 词</span>
+          <button class="tiny-btn" id="btn-write-random" type="button">🎲 随机抽一个</button>
+        </div>
+
+        <div class="char-grid" id="write-char-grid"></div>
+
+        <div class="write-board-card" id="write-board-card">
+          <div class="wb-top">
+            <div class="wb-meta">
+              <span class="wb-pinyin" id="wb-pinyin">nóng lì</span>
+              <span class="wb-word" id="wb-word">共 2 字 · 第1单元</span>
+            </div>
+            <button class="speak-pill" id="wb-speak-btn" type="button">🔊 读词语</button>
+          </div>
+
+          <div class="wb-mode-row" style="grid-template-columns:repeat(2,1fr);">
+            <button class="mode-pill active" data-wmode="dictation" type="button">看拼音默写</button>
+            <button class="mode-pill" data-wmode="trace" type="button">描红跟写</button>
+          </div>
+
+          <div id="workshop-canvas-mount" class="canvas-mount"></div>
+
+          <div class="wb-tip" id="wb-tip"></div>
+
+          <div class="wb-judge-row">
+            <button class="btn-soft-amber" id="wb-btn-hard" type="button">💪 收进错词本</button>
+            <button class="btn-primary" id="wb-btn-master" type="button">✅ 写对啦，掌握它</button>
+          </div>
+          <div class="wb-nav-row">
+            <button class="btn-ghost" id="wb-btn-prev" type="button">‹ 上一词</button>
+            <span class="wb-index" id="wb-index">1 / 1</span>
+            <button class="btn-ghost" id="wb-btn-next" type="button">下一词 ›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 错题集 -->
+      <section id="view-mistakes" class="view" aria-label="错题集">
+        <div class="view-header">
+          <h1 class="view-title">📕 错题集 & 巩固训练</h1>
+          <p class="view-subtitle">同一错题<strong>连续答对 2 次</strong>才算彻底掌握移出哦！</p>
+        </div>
+
+        <div class="mistake-stats-grid">
+          <div class="m-stat m-active">
+            <div class="m-num" id="m-count-active">0</div>
+            <div class="m-label">待巩固错题</div>
+          </div>
+          <div class="m-stat m-char">
+            <div class="m-num" id="m-count-char">0</div>
+            <div class="m-label">待练错词</div>
+          </div>
+          <div class="m-stat m-done">
+            <div class="m-num" id="m-count-done">0</div>
+            <div class="m-label">已掌握</div>
+          </div>
+        </div>
+
+        <div class="mistake-action-bar">
+          <button class="btn-coral" id="btn-train-mistakes" type="button">🎯 错题专项训练</button>
+          <button class="btn-sky" id="btn-train-weak" type="button">🔄 薄弱点强化</button>
+        </div>
+
+        <div class="tab-switch" id="mistake-tabs">
+          <button class="tab-btn active" data-mtab="active" type="button">待巩固</button>
+          <button class="tab-btn" data-mtab="chars" type="button">错词本</button>
+          <button class="tab-btn" data-mtab="mastered" type="button">已掌握</button>
+        </div>
+
+        <div class="filter-scroll" id="mistake-unit-filter"></div>
+
+        <div class="mistake-list" id="mistake-list"></div>
+      </section>
+
+      <!-- 4. 易错拓展（独立于 PDF） -->
+      <section id="view-extras" class="view" aria-label="高频易错拓展">
+        <div class="view-header">
+          <div class="extra-badge">课外高频易错拓展 · 与 PDF 原内容区分</div>
+          <h1 class="view-title">💡 易错加油站</h1>
+          <p class="view-subtitle">补充四年级上册常见易错字形、读音与句型诀窍</p>
+        </div>
+
+        <button class="extra-quiz-banner" id="btn-extra-quiz" type="button">
+          <span class="eqb-icon">⚡</span>
+          <div class="eqb-text">
+            <div class="eqb-title">高频易错小测验</div>
+            <div class="eqb-sub">单独练习常见陷阱，错题也能自动巩固！</div>
+          </div>
+          <span class="eqb-go">去挑战 ›</span>
+        </button>
+
+        <div class="tab-switch" id="extras-tabs">
+          <button class="tab-btn active" data-etab="confusing" type="button">易错字形</button>
+          <button class="tab-btn" data-etab="pronounce" type="button">易错读音</button>
+          <button class="tab-btn" data-etab="grammar" type="button">修辞句式</button>
+        </div>
+
+        <div class="extras-list" id="extras-list"></div>
+      </section>
+
+      <!-- 5. 荣誉屋 -->
+      <section id="view-rewards" class="view" aria-label="荣誉屋">
+        <div class="view-header">
+          <h1 class="view-title">🏆 荣誉屋</h1>
+          <p class="view-subtitle">赚取金币解锁森林小伙伴，点亮全部勋章！</p>
+        </div>
+
+        <div class="reward-hero-card">
+          <div class="rh-avatar" id="rh-avatar"></div>
+          <div class="rh-info">
+            <div class="rh-title" id="rh-title">语文小萌新</div>
+            <div class="rh-next" id="rh-next">再获 5 颗星晋级「森林小书童」</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="rh-progress-fill" style="width: 10%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h2 class="block-title">🐾 森林小伙伴（金币解锁）</h2>
+          <div class="companions-grid" id="companions-grid"></div>
+        </div>
+
+        <div class="section-block">
+          <h2 class="block-title">🎖️ 勋章成就墙 <span id="badge-count" class="block-sub">0/12</span></h2>
+          <div class="badges-grid" id="badges-grid"></div>
+        </div>
+
+        <div class="section-block">
+          <h2 class="block-title">📊 各单元掌握情况</h2>
+          <div class="unit-stats-list" id="unit-stats-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-view="map" type="button">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">闯关地图</span>
+      </button>
+      <button class="nav-item" data-view="write" type="button">
+        <span class="nav-icon">✍️</span>
+        <span class="nav-label">写词语</span>
+      </button>
+      <button class="nav-item" data-view="mistakes" type="button">
+        <span class="nav-icon">📕</span>
+        <span class="nav-label">错题集</span>
+        <span class="nav-badge" id="nav-mistake-badge" hidden>0</span>
+      </button>
+      <button class="nav-item" data-view="extras" type="button">
+        <span class="nav-icon">💡</span>
+        <span class="nav-label">易错拓展</span>
+      </button>
+      <button class="nav-item" data-view="rewards" type="button">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">荣誉屋</span>
+      </button>
+    </nav>
+
+    <!-- 答题闯关全屏浮层 -->
+    <div id="quiz-overlay" class="overlay" hidden>
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <button class="icon-btn" id="btn-quit-quiz" type="button" aria-label="退出闯关">✕</button>
+          <div class="quiz-prog-wrap">
+            <div class="quiz-mode-label" id="quiz-mode-label">第一单元闯关</div>
+            <div class="progress-bar quiz-bar">
+              <div class="progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="quiz-count" id="quiz-count">1/10</div>
+        </div>
+
+        <div class="quiz-body" id="quiz-body"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback" hidden>
+          <div class="qf-row">
+            <div class="qf-mascot" id="qf-mascot"></div>
+            <div class="qf-text">
+              <div class="qf-title" id="qf-title">太棒啦！</div>
+              <div class="qf-desc" id="qf-desc"></div>
+            </div>
+          </div>
+          <button class="btn-primary qf-next-btn" id="btn-quiz-next" type="button">下一题 ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 单元弹窗（知识卡片 / 开始闯关 / 练字） -->
+    <div id="unit-modal" class="modal-backdrop" hidden>
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="unit-sheet-head">
+          <div class="unit-sheet-icon" id="us-icon">🌊</div>
+          <div class="unit-sheet-titles">
+            <div class="unit-sheet-num" id="us-num">第 1 单元</div>
+            <div class="unit-sheet-title" id="us-title">观潮听声谷</div>
+          </div>
+          <button class="icon-btn" id="btn-close-unit-modal" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="unit-sheet-stars" id="us-stars"></div>
+        <div class="unit-sheet-desc" id="us-desc"></div>
+        <div class="unit-sheet-actions">
+          <button class="btn-sky" id="btn-us-cards" type="button">📖 知识速记卡</button>
+          <button class="btn-soft-amber" id="btn-us-words" type="button">✍️ 看拼音写词语</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:10px;">
+          <button class="btn-ghost" id="btn-us-quick" type="button" style="min-height:50px;font-size:14px;">⚡ 快速12题</button>
+          <button class="btn-primary btn-lg" id="btn-us-play" type="button">⚔️ 完整大闯关</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 知识速记卡全屏浮层 -->
+    <div id="cards-overlay" class="overlay" hidden>
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <button class="icon-btn" id="btn-close-cards" type="button" aria-label="关闭知识卡">✕</button>
+          <div class="quiz-prog-wrap">
+            <div class="quiz-mode-label" id="cards-title">第 1 单元 · 知识速记卡</div>
+            <div class="cards-sub">点击词语/生字可朗读发音 🔊</div>
+          </div>
+          <button class="tiny-btn-green" id="btn-cards-to-quiz" type="button">去闯关</button>
+        </div>
+        <div class="cards-tabs" id="cards-tabs"></div>
+        <div class="cards-body" id="cards-body"></div>
+      </div>
+    </div>
+
+    <!-- 结算页浮层 -->
+    <div id="result-overlay" class="overlay" hidden>
+      <div class="result-shell" id="result-shell"></div>
+    </div>
+
+    <!-- 家长工具弹窗 -->
+    <div id="parent-modal" class="modal-backdrop" hidden>
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="unit-sheet-head">
+          <div class="unit-sheet-icon">👨‍👩‍👧</div>
+          <div class="unit-sheet-titles">
+            <div class="unit-sheet-num">贴心小助手</div>
+            <div class="unit-sheet-title">家长工具</div>
+          </div>
+          <button class="icon-btn" id="btn-close-parent" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="parent-summary" id="parent-summary"></div>
+        <div class="voice-setting-box">
+          <div class="vs-label">🎙️ 朗读人声方式</div>
+          <div class="tab-switch" id="voice-mode-switch" style="margin-bottom:6px;">
+            <button class="tab-btn active" data-vmode="natural" type="button">🌟 自然真人感</button>
+            <button class="tab-btn" data-vmode="system" type="button">📱 本机离线音</button>
+          </div>
+          <div class="vs-hint" id="voice-mode-hint">优先使用更接近真人的自然朗读，无网时自动切换本机清晰人声。</div>
+        </div>
+        <div class="parent-actions">
+          <button class="btn-soft-amber" id="btn-test-tts" type="button">🔊 试听朗读效果</button>
+          <button class="btn-sky" id="btn-export-mistakes" type="button">📋 复制/导出错题清单</button>
+          <button class="btn-danger-outline" id="btn-reset-progress" type="button">🗑️ 清空全部进度与错题</button>
+        </div>
+        <div class="parent-tip">
+          所有学习进度、错题记录与练字状态均自动保存在当前设备的浏览器本地，无需注册登录，换设备前可先导出错题清单保存。
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- 彩带画布 -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- 脚本按依赖顺序加载（兼容双击 file:// 直接打开，无需构建工具） -->
+  <script src="./js/audio.js?v=3"></script>
+  <script src="./js/storage.js?v=3"></script>
+  <script src="./js/data-units.js?v=3"></script>
+  <script src="./js/data-word-pinyin.js?v=3"></script>
+  <script src="./js/data-extras.js?v=3"></script>
+  <script src="./js/handwriting.js?v=3"></script>
+  <script src="./js/quiz-engine.js?v=3"></script>
+  <script src="./js/app.js?v=3"></script>
+</body>
+</html>
