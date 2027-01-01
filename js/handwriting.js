@@ -91,7 +91,7 @@
       mode: 'dictation', // dictation | trace
       grid: 'tian',      // tian | mi
       color: '#222222',
-      lineWidth: 6
+      lineWidth: 7
     }, options);
 
     const chars = Array.from(opts.word);
@@ -187,9 +187,9 @@
 
     const btnSize = mkBtn('粗细:中');
     const sizes = [
-      { w: 4, label: '粗细:细' },
-      { w: 6, label: '粗细:中' },
-      { w: 9, label: '粗细:粗' }
+      { w: 5, label: '粗细:细' },
+      { w: 7, label: '粗细:中' },
+      { w: 11, label: '粗细:粗' }
     ];
     let sizeIdx = 1;
     btnSize.addEventListener('click', () => {
@@ -296,8 +296,28 @@
       return revealed;
     }
 
+    // 彻底禁止 iOS Safari / 微信内置浏览器在手写区域触发长按选词、放大镜与右键菜单
+    const preventSelect = (e) => e.preventDefault();
+    row.addEventListener('contextmenu', preventSelect);
+    row.addEventListener('selectstart', preventSelect);
+
     canvases.forEach((canvas, idx) => {
       const st = cellStates[idx];
+      const box = canvasBoxes[idx];
+      box.addEventListener('contextmenu', preventSelect);
+      box.addEventListener('selectstart', preventSelect);
+      // 关键：iOS WKWebView / 微信浏览器必须在 touchstart / touchmove 上显式 preventDefault 才能彻底阻止长按弹出“拷贝/搜一搜”菜单
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        try {
+          const sel = window.getSelection && window.getSelection();
+          if (sel && sel.removeAllRanges) sel.removeAllRanges();
+        } catch (_) {}
+      }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+
       function getPos(e) {
         const rect = canvasBoxes[idx].getBoundingClientRect();
         const scaleX = st.cssSize / (rect.width || st.cssSize);
@@ -310,7 +330,11 @@
 
       canvas.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        try {
+          const sel = window.getSelection && window.getSelection();
+          if (sel && sel.removeAllRanges) sel.removeAllRanges();
+          canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
         st.drawing = true;
         st.currentStroke = { color, width: lineWidth, points: [getPos(e)] };
         renderCell(idx);
